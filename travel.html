@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Global Travel Explorer</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family:Arial;
+background:url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4");
+background-size:cover;
+background-attachment:fixed;
+color:white;
+margin:0;
+text-align:center;
+}
+
+/* overlay */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+z-index:-1;
+}
+
+header{
+background:rgba(0,0,0,0.8);
+padding:20px;
+}
+
+nav button{
+padding:10px 18px;
+margin:5px;
+border:none;
+border-radius:20px;
+background:#00bcd4;
+color:white;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* sections */
+
+section{
+width:90%;
+max-width:1000px;
+margin:auto;
+margin-top:30px;
+}
+
+.hidden{
+display:none;
+}
+
+/* card */
+
+.card{
+max-width:650px;
+margin:auto;
+padding:35px;
+}
+
+input,
+select,
+textarea{
+width:100%;
+padding:14px;
+margin:12px 0;
+border-radius:10px;
+border:none;
+font-size:16px;
+box-sizing:border-box;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+.btn{
+margin-top:15px;
+padding:12px 25px;
+font-size:16px;
+}
+
+
+
+/* countries */
+
+.country-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:25px;
+}
+
+.country{
+background:white;
+color:black;
+padding:15px;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.country:hover{
+background:#ffd54f;
+}
+
+/* hotels */
+
+.hotel-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:30px;
+max-width:900px;
+margin:40px auto;
+}
+
+.hotel-card{
+background:white;
+color:black;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+
+text-align:center;
+}
+
+.hotel-title{
+font-size:22px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.hotel-cuisine{
+margin-top:8px;
+font-size:16px;
+}
+
+.hotel-card input{
+transform:scale(1.3);
+margin-bottom:10px;
+}
+
+.best{
+color:green;
+font-weight:bold;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🌍 Global Travel Explorer</h1>
+<p>Explore the world with the best hotels and cuisines</p>
+
+<nav>
+
+<button onclick="showSection('login')">Login</button>
+<button onclick="showSection('register')">Register</button>
+<button onclick="showSection('home')">Countries</button>
+<button onclick="showSection('booking')">Booking</button>
+<button onclick="showSection('contact')">Contact</button>
+
+</nav>
+
+</header>
+
+
+<!-- LOGIN -->
+
+<section id="login">
+
+<div class="card">
+
+<h2>Login</h2>
+
+<input id="loginEmail" placeholder="Email">
+<input id="loginPassword" type="password" placeholder="Password">
+
+<br>
+
+<button class="btn" onclick="login()">Login</button>
+
+</div>
+
+</section>
+
+
+<!-- REGISTER -->
+
+<section id="register" class="hidden">
+
+<div class="card">
+
+<h2>Register</h2>
+
+<input placeholder="Name">
+<input placeholder="Email">
+<input placeholder="Password">
+<input placeholder="Phone">
+
+<br>
+
+<button class="btn" onclick="showSection('login')">Register</button>
+
+</div>
+
+</section>
+
+
+<!-- COUNTRIES -->
+
+<section id="home" class="hidden">
+
+<h2>Select Country</h2>
+
+<div class="country-grid">
+
+<div class="country" onclick="loadCountry('India')">India</div>
+<div class="country" onclick="loadCountry('USA')">USA</div>
+<div class="country" onclick="loadCountry('France')">France</div>
+<div class="country" onclick="loadCountry('Japan')">Japan</div>
+<div class="country" onclick="loadCountry('Australia')">Australia</div>
+<div class="country" onclick="loadCountry('Canada')">Canada</div>
+<div class="country" onclick="loadCountry('Thailand')">Thailand</div>
+<div class="country" onclick="loadCountry('Singapore')">Singapore</div>
+<div class="country" onclick="loadCountry('Dubai')">Dubai</div>
+<div class="country" onclick="loadCountry('Germany')">Germany</div>
+<div class="country" onclick="loadCountry('Spain')">Spain</div>
+<div class="country" onclick="loadCountry('Switzerland')">Switzerland</div>
+<div class="country" onclick="loadCountry('Malaysia')">Malaysia</div>
+<div class="country" onclick="loadCountry('Maldives')">Maldives</div>
+<div class="country" onclick="loadCountry('Italy')">Italy</div>
+
+</div>
+
+</section>
+
+
+<!-- HOTELS -->
+
+<section id="hotels" class="hidden">
+
+<h2 id="countryName"></h2>
+
+<div id="hotelList"></div>
+
+<button class="btn" onclick="showSection('booking')">Continue Booking</button>
+
+</section>
+
+
+<!-- BOOKING -->
+
+<section id="booking" class="hidden">
+
+<div class="card">
+
+<h2>Booking Form</h2>
+
+<input id="name" placeholder="Your Name">
+<input id="email" placeholder="Email">
+
+<select id="budget">
+<option>Select Budget</option>
+<option>$500</option>
+<option>$1000</option>
+<option>$2000</option>
+</select>
+
+<select>
+<option>Individual</option>
+<option>Family</option>
+</select>
+
+<input type="date">
+
+<br>
+
+<button class="btn" onclick="confirmBooking()">Confirm Booking</button>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="hidden">
+
+<div class="card">
+
+<h2>Contact Us</h2>
+
+<p>Email: support@globaltravelexplorer.com</p>
+<p>Phone: +91 9876543210</p>
+
+<textarea placeholder="Your Message"></textarea>
+
+<br>
+
+<button class="btn">Send</button>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* navigation */
+
+function showSection(section){
+
+document.querySelectorAll("section").forEach(s=>{
+s.classList.add("hidden")
+})
+
+document.getElementById(section).classList.remove("hidden")
+
+}
+
+
+/* login */
+
+function login(){
+
+let email=document.getElementById("loginEmail").value
+let pass=document.getElementById("loginPassword").value
+
+if(email && pass){
+
+alert("Login Successful")
+
+showSection("home")
+
+}else{
+
+alert("Enter login details")
+
+}
+
+}
+
+
+/* country data */
+
+const countries = {
+
+India:[
+{hotel:"Taj Hotel",cuisine:"Indian"},
+{hotel:"Oberoi Hotel",cuisine:"Indian & Continental"},
+{hotel:"Leela Palace",cuisine:"South Indian"},
+{hotel:"ITC Grand",cuisine:"North Indian"},
+{hotel:"Radisson Blu",cuisine:"Multi Cuisine"}
+],
+
+USA:[
+{hotel:"Hilton New York",cuisine:"American"},
+{hotel:"Hyatt Regency",cuisine:"American Grill"},
+{hotel:"Marriott Downtown",cuisine:"International"},
+{hotel:"Four Seasons",cuisine:"Luxury Dining"},
+{hotel:"Sheraton Times Square",cuisine:"American"}
+],
+
+France:[
+{hotel:"Ritz Paris",cuisine:"French"},
+{hotel:"Le Bristol",cuisine:"European"},
+{hotel:"Hotel Lutetia",cuisine:"French"},
+{hotel:"Four Seasons Paris",cuisine:"Luxury French"},
+{hotel:"Shangri La Paris",cuisine:"French & Asian"}
+],
+
+Japan:[
+{hotel:"Park Hyatt Tokyo",cuisine:"Japanese"},
+{hotel:"Hilton Tokyo",cuisine:"Sushi"},
+{hotel:"Imperial Hotel",cuisine:"Traditional Japanese"},
+{hotel:"Prince Hotel",cuisine:"Ramen"},
+{hotel:"Tokyo Bay Hotel",cuisine:"Seafood"}
+],
+
+Australia:[
+{hotel:"Crown Towers",cuisine:"Australian"},
+{hotel:"Park Hyatt Sydney",cuisine:"Seafood"},
+{hotel:"Shangri La Sydney",cuisine:"Asian"},
+{hotel:"Hilton Sydney",cuisine:"International"},
+{hotel:"QT Sydney",cuisine:"Modern Australian"}
+],
+
+Canada:[
+{hotel:"Fairmont Toronto",cuisine:"Canadian"},
+{hotel:"Ritz Carlton Toronto",cuisine:"International"},
+{hotel:"Sheraton Toronto",cuisine:"American"},
+{hotel:"Four Seasons Toronto",cuisine:"Luxury"},
+{hotel:"Delta Hotels",cuisine:"Canadian"}
+],
+
+Thailand:[
+{hotel:"Mandarin Oriental Bangkok",cuisine:"Thai"},
+{hotel:"Banyan Tree Bangkok",cuisine:"Asian"},
+{hotel:"Shangri La Bangkok",cuisine:"Thai"},
+{hotel:"Anantara Riverside",cuisine:"Seafood"},
+{hotel:"Siam Kempinski",cuisine:"Thai Gourmet"}
+],
+
+Singapore:[
+{hotel:"Marina Bay Sands",cuisine:"Asian"},
+{hotel:"Raffles Singapore",cuisine:"Singaporean"},
+{hotel:"Shangri La Singapore",cuisine:"International"},
+{hotel:"Fullerton Hotel",cuisine:"Asian"},
+{hotel:"Mandarin Oriental",cuisine:"Seafood"}
+],
+
+Dubai:[
+{hotel:"Burj Al Arab",cuisine:"Arabic"},
+{hotel:"Atlantis The Palm",cuisine:"Seafood"},
+{hotel:"Jumeirah Beach Hotel",cuisine:"Arabic"},
+{hotel:"Armani Hotel",cuisine:"Italian"},
+{hotel:"Address Downtown",cuisine:"International"}
+],
+
+Germany:[
+{hotel:"Hotel Adlon Berlin",cuisine:"German"},
+{hotel:"Ritz Carlton Berlin",cuisine:"European"},
+{hotel:"Bayerischer Hof",cuisine:"German"},
+{hotel:"Steigenberger Hotel",cuisine:"International"},
+{hotel:"Hilton Berlin",cuisine:"European"}
+],
+
+Spain:[
+{hotel:"Hotel Ritz Madrid",cuisine:"Spanish"},
+{hotel:"Mandarin Oriental Barcelona",cuisine:"Spanish"},
+{hotel:"W Barcelona",cuisine:"Seafood"},
+{hotel:"Hotel Arts Barcelona",cuisine:"Mediterranean"},
+{hotel:"Gran Melia",cuisine:"Spanish"}
+],
+
+Switzerland:[
+{hotel:"Badrutt Palace",cuisine:"Swiss"},
+{hotel:"Hotel d'Angleterre",cuisine:"European"},
+{hotel:"Beau Rivage",cuisine:"Swiss"},
+{hotel:"Grand Hotel Zermatterhof",cuisine:"Swiss"},
+{hotel:"Dolder Grand",cuisine:"Luxury"}
+],
+
+Malaysia:[
+{hotel:"Mandarin Oriental KL",cuisine:"Malaysian"},
+{hotel:"Shangri La KL",cuisine:"Asian"},
+{hotel:"Majestic Hotel KL",cuisine:"Malaysian"},
+{hotel:"Hilton Kuala Lumpur",cuisine:"International"},
+{hotel:"Traders Hotel",cuisine:"Seafood"}
+],
+
+Maldives:[
+{hotel:"Soneva Fushi",cuisine:"Seafood"},
+{hotel:"Baros Maldives",cuisine:"Maldivian"},
+{hotel:"Conrad Maldives",cuisine:"International"},
+{hotel:"Taj Exotica",cuisine:"Indian"},
+{hotel:"W Maldives",cuisine:"Seafood"}
+],
+
+Italy:[
+{hotel:"Hotel Danieli Venice",cuisine:"Italian"},
+{hotel:"Rome Cavalieri",cuisine:"Italian"},
+{hotel:"Belmond Hotel",cuisine:"Mediterranean"},
+{hotel:"Hotel Hassler Rome",cuisine:"Italian"},
+{hotel:"Grand Hotel Tremezzo",cuisine:"Italian"}
+]
+
+}
+
+
+/* load hotels */
+
+function loadCountry(country){
+
+showSection("hotels")
+
+document.getElementById("countryName").innerText =
+"Best Hotels in " + country
+
+let html = '<div class="hotel-grid">'
+
+countries[country].forEach((h,index)=>{
+
+html += `
+<div class="hotel-card">
+
+<input type="radio" name="hotel" value="${h.hotel}">
+
+<div class="hotel-title">
+${h.hotel}
+</div>
+
+<div class="hotel-cuisine">
+Cuisine: ${h.cuisine}
+</div>
+
+${index === 0 ? '<div class="best">⭐ Best Hotel</div>' : ''}
+
+</div>
+`
+
+})
+
+html+='</div>'
+
+document.getElementById("hotelList").innerHTML=html
+
+}
+
+
+/* booking confirmation */
+
+function confirmBooking(){
+
+let name=document.getElementById("name").value
+let hotel=document.querySelector('input[name="hotel"]:checked')
+
+if(!hotel){
+
+alert("Please select a hotel")
+
+return
+
+}
+
+alert(
+"Booking Confirmed!\n\n"+
+"Customer: "+name+
+"\nHotel: "+hotel.value+
+"\n\nThank you for choosing Global Travel Explorer!"
+)
+
+}
+
+</script>
+
+</body>
+</html>
