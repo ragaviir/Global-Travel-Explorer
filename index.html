@@ -288,6 +288,15 @@ margin-top:10px;
 <option>$2000</option>
 </select>
 
+  <select id="days">
+<option value="">Select Travel Days</option>
+<option>3 Days</option>
+<option>5 Days</option>
+<option>7 Days</option>
+<option>10 Days</option>
+<option>14 Days</option>
+</select>
+  
 <select>
 <option>Individual</option>
 <option>Family</option>
@@ -535,6 +544,9 @@ document.getElementById("hotelList").innerHTML=html
 function confirmBooking(){
 
 let name=document.getElementById("name").value
+let email=document.getElementById("email").value
+let budget=document.getElementById("budget").value
+let days=document.getElementById("days").value
 let hotel=document.querySelector('input[name="hotel"]:checked')
 
 if(!hotel){
@@ -549,6 +561,7 @@ alert(
 "Booking Confirmed!\n\n"+
 "Customer: "+name+
 "\nHotel: "+hotel.value+
+"\nTravel Duration: "+days+
 "\n\nThank you for choosing Global Travel Explorer!"
 )
 
